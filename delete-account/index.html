@@ -106,6 +106,7 @@
       var codeInput = document.getElementById('code');
       var confirmBox = document.getElementById('confirm');
       var email = '';
+      var session = null; // access token from an accepted code; kept in memory only
 
       function showError(message) {
         errorBox.textContent = message;
@@ -137,6 +138,7 @@
       emailStep.addEventListener('submit', function (e) {
         e.preventDefault();
         showError('');
+        session = null;
         email = emailInput.value.trim().toLowerCase();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           showError('Enter the email address you sign in to Step Bank with.');
@@ -181,31 +183,53 @@
           return;
         }
         busy(codeStep, true, 'Deleting…');
-        call('/auth/v1/verify', { type: 'email', email: email, token: code })
-          .then(function (r) {
-            if (r.status === 429) {
-              showError('Too many tries. Wait a few minutes and try again.');
-              return;
-            }
-            var token = r.data && r.data.access_token;
-            if (!token) {
-              showError('That code didn’t work. It may be mistyped or expired: check it, or send a new one.');
-              return;
-            }
-            return call('/functions/v1/delete-account', {}, token).then(function (d) {
-              if (d.status === 200 && d.data && d.data.ok) {
-                codeStep.hidden = true;
-                doneStep.hidden = false;
-              } else {
-                showError('Your code was accepted, but deleting the account failed. Please try again.');
-              }
-            });
+        // A code works only once, so after it's accepted, a retry reuses the sign-in instead
+        var signIn = session
+          ? Promise.resolve(session)
+          : call('/auth/v1/verify', { type: 'email', email: email, token: code })
+              .then(function (r) {
+                if (r.status === 429) {
+                  showError('Too many tries. Wait a few minutes and try again.');
+                  return null;
+                }
+                var token = r.data && r.data.access_token;
+                if (!token) {
+                  showError('That code didn’t work. It may be mistyped or expired: check it, or send a new one.');
+                  return null;
+                }
+                session = token;
+                return token;
+              }, function () {
+                networkError();
+                return null;
+              });
+
+        signIn
+          .then(function (token) {
+            if (!token) return;
+            return call('/functions/v1/delete-account', {}, token).then(
+              function (d) {
+                if (d.status === 200 && d.data && d.data.ok) {
+                  session = null;
+                  codeStep.hidden = true;
+                  doneStep.hidden = false;
+                } else {
+                  deleteFailed();
+                }
+              },
+              deleteFailed
+            );
           })
-          .catch(networkError)
           .then(function () { busy(codeStep, false); });
       });
 
+      function deleteFailed() {
+        showError('Your code was accepted, but your account couldn’t be deleted just now, so nothing has changed. ' +
+          'Press “Delete my account” again to retry.');
+      }
+
       document.getElementById('start-over').addEventListener('click', function () {
+        session = null;
         showError('');
         codeStep.hidden = true;
         emailStep.hidden = false;
