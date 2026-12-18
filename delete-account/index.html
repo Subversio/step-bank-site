@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Delete your account · Step Bank</title>
-  <meta name="description" content="How to delete your Step Bank account and its data, in the app or by email.">
+  <meta name="description" content="How to delete your Step Bank account and its data, in the app or on this page.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -31,10 +31,34 @@
       <p>Your account and its cloud data are deleted right away.</p>
     </div>
 
-    <div class="card">
-      <h2>Option 2: without the app</h2>
-      <p>Email <a href="mailto:hello@step-bank.com?subject=Delete%20my%20Step%20Bank%20account">hello@step-bank.com</a> <strong>from the email address you sign in with</strong>, with the subject "Delete my Step Bank account". Include your username if you remember it.</p>
-      <p>We'll delete the account within 30 days (usually much sooner) and reply to confirm. If the email doesn't come from your sign-in address, we may ask you to confirm the request from that address first.</p>
+    <div class="card" id="web-delete">
+      <h2>Option 2: on this page</h2>
+      <p>No app needed. We'll email a sign-in code to prove the account is yours, then delete it right away.</p>
+
+      <form id="email-step" class="form" novalidate>
+        <label for="email">Email address you sign in with</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        <button class="button" type="submit">Email me a code</button>
+      </form>
+
+      <form id="code-step" class="form" hidden novalidate>
+        <p id="code-sent" role="status"></p>
+        <label for="code">Code from the email</label>
+        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
+        <label class="check">
+          <input id="confirm" type="checkbox" required>
+          <span>I understand my account and its cloud data will be deleted for good. This can't be undone.</span>
+        </label>
+        <button class="button danger" type="submit">Delete my account</button>
+        <p class="small"><button class="link-button" type="button" id="start-over">Use a different email or send a new code</button></p>
+      </form>
+
+      <div id="done-step" hidden>
+        <p role="status"><strong>Your account has been deleted.</strong> Your profile, cloud step history, purchases and friendships are gone.</p>
+      </div>
+
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <noscript><p class="error">This form needs JavaScript. You can also delete your account in the app.</p></noscript>
     </div>
 
     <h2>What gets deleted</h2>
@@ -64,5 +88,130 @@
       <p>© 2026 Step Bank</p>
     </div>
   </footer>
+
+  <script>
+    // Self-serve deletion (no library): the same email-code sign-in the app uses, then the
+    // delete-account Edge Function the app's Me → Delete account calls.
+    // The publishable key is meant to be public (it's in the app too). The database's RLS and the
+    // function's own token check are what protect accounts.
+    (function () {
+      var SUPABASE_URL = 'https://ywmcidulwjmibvzvybdp.supabase.co';
+      var PUBLISHABLE_KEY = 'sb_publishable_9tkrDHlCyX0GWcGPgECCfQ_jcqXXamY';
+
+      var emailStep = document.getElementById('email-step');
+      var codeStep = document.getElementById('code-step');
+      var doneStep = document.getElementById('done-step');
+      var errorBox = document.getElementById('form-error');
+      var emailInput = document.getElementById('email');
+      var codeInput = document.getElementById('code');
+      var confirmBox = document.getElementById('confirm');
+      var email = '';
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.hidden = !message;
+      }
+
+      function busy(form, on, label) {
+        var button = form.querySelector('button[type="submit"]');
+        if (!button.dataset.label) button.dataset.label = button.textContent;
+        button.disabled = on;
+        button.textContent = on ? label : button.dataset.label;
+      }
+
+      function call(path, body, token) {
+        var headers = { 'Content-Type': 'application/json', apikey: PUBLISHABLE_KEY };
+        if (token) headers.Authorization = 'Bearer ' + token;
+        return fetch(SUPABASE_URL + path, { method: 'POST', headers: headers, body: JSON.stringify(body) })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              return { status: res.status, data: data };
+            });
+          });
+      }
+
+      function networkError() {
+        showError('Couldn’t reach Step Bank. Check your connection and try again.');
+      }
+
+      emailStep.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showError('');
+        email = emailInput.value.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('Enter the email address you sign in to Step Bank with.');
+          return;
+        }
+        busy(emailStep, true, 'Sending…');
+        // create_user: false, so this page can never create an account
+        call('/auth/v1/otp', { email: email, create_user: false })
+          .then(function (r) {
+            if (r.status === 429) {
+              showError('Too many codes were requested. Wait a few minutes and try again.');
+              return;
+            }
+            // An unknown email gets the same message, so the page doesn't reveal who has an account
+            if (r.status >= 500) {
+              showError('Something went wrong sending the code. Please try again in a few minutes.');
+              return;
+            }
+            document.getElementById('code-sent').textContent =
+              'If there’s a Step Bank account for ' + email + ', we’ve emailed it a sign-in code. ' +
+              'It can take a minute to arrive, so check your spam folder too.';
+            emailStep.hidden = true;
+            codeStep.hidden = false;
+            codeInput.value = '';
+            confirmBox.checked = false;
+            codeInput.focus();
+          })
+          .catch(networkError)
+          .then(function () { busy(emailStep, false); });
+      });
+
+      codeStep.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showError('');
+        var code = codeInput.value.replace(/\s/g, '');
+        if (!/^\d{6,10}$/.test(code)) {
+          showError('Enter the code from the email (numbers only).');
+          return;
+        }
+        if (!confirmBox.checked) {
+          showError('Tick the box to confirm you want to delete your account.');
+          return;
+        }
+        busy(codeStep, true, 'Deleting…');
+        call('/auth/v1/verify', { type: 'email', email: email, token: code })
+          .then(function (r) {
+            if (r.status === 429) {
+              showError('Too many tries. Wait a few minutes and try again.');
+              return;
+            }
+            var token = r.data && r.data.access_token;
+            if (!token) {
+              showError('That code didn’t work. It may be mistyped or expired: check it, or send a new one.');
+              return;
+            }
+            return call('/functions/v1/delete-account', {}, token).then(function (d) {
+              if (d.status === 200 && d.data && d.data.ok) {
+                codeStep.hidden = true;
+                doneStep.hidden = false;
+              } else {
+                showError('Your code was accepted, but deleting the account failed. Please try again.');
+              }
+            });
+          })
+          .catch(networkError)
+          .then(function () { busy(codeStep, false); });
+      });
+
+      document.getElementById('start-over').addEventListener('click', function () {
+        showError('');
+        codeStep.hidden = true;
+        emailStep.hidden = false;
+        emailInput.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
