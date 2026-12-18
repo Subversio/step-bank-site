@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Step Bank</title>
+  <!-- Absolute paths: this page is also served for deep addresses like /add/alice -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">👟 Step Bank</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="content">
+    <h1>Page not found</h1>
+    <p>That page doesn't exist. <a href="/">Go to step-bank.com</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav>
+        <a href="/">Home</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/delete-account/">Delete your account</a>
+      </nav>
+      <p>© 2026 Step Bank</p>
+    </div>
+  </footer>
+
+  <script>
+    // Invite links (https://step-bank.com/add/<username>) land here when the app isn't installed.
+    // The username must match the app's own pattern, and text is set with textContent, never as HTML.
+    (function () {
+      var match = location.pathname.match(/^\/add\/([a-z0-9_]{3,20})\/?$/);
+      if (!match) return;
+      var username = '@' + match[1];
+      document.title = username + ' invited you to Step Bank';
+
+      var main = document.getElementById('content');
+      main.textContent = '';
+
+      function add(tag, text, className) {
+        var el = document.createElement(tag);
+        if (text) el.textContent = text;
+        if (className) el.className = className;
+        main.appendChild(el);
+        return el;
+      }
+
+      var hero = add('section', null, 'hero');
+      var emoji = document.createElement('div');
+      emoji.className = 'hero-emoji';
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = '👟';
+      hero.appendChild(emoji);
+      var h1 = document.createElement('h1');
+      h1.textContent = username + ' invited you to Step Bank';
+      hero.appendChild(h1);
+      var lead = document.createElement('p');
+      lead.className = 'lead';
+      lead.textContent = 'Bank your steps, spend them on treats and walk with friends.';
+      hero.appendChild(lead);
+
+      var card = add('div', null, 'card');
+      var p1 = document.createElement('p');
+      p1.appendChild(document.createTextNode('Already have the app? Open Step Bank, go to Friends and search for '));
+      var strong = document.createElement('strong');
+      strong.textContent = username;
+      p1.appendChild(strong);
+      p1.appendChild(document.createTextNode('.'));
+      card.appendChild(p1);
+
+      var p2 = document.createElement('p');
+      var link = document.createElement('a');
+      link.href = '/';
+      link.textContent = 'Find out how to get Step Bank';
+      p2.appendChild(link);
+      card.appendChild(p2);
+    })();
+  </script>
+</body>
+</html>
