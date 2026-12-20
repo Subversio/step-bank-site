@@ -11,7 +11,11 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/">👟 Step Bank</a>
+      <a class="brand" href="/"><span aria-hidden="true">👟 </span>Step Bank</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+      </nav>
     </div>
   </header>
 
@@ -62,7 +66,7 @@
       hero.appendChild(h1);
       var lead = document.createElement('p');
       lead.className = 'lead';
-      lead.textContent = 'Bank your steps, spend them on treats and walk with friends.';
+      lead.textContent = 'Earn steps, spend them on treats and walk with friends.';
       hero.appendChild(lead);
 
       var card = add('div', null, 'card');

@@ -1,28 +1,34 @@
-/* Step Bank website: one shared stylesheet, colors from the app (src/lib/theme.ts). */
+/* Step Bank website: one shared stylesheet.
+   Colors: the "Trail · Peach" palette (chosen 2026-12-20), to be carried into the app too.
+   Every text/background pair meets WCAG AA (4.5:1) in light and dark mode. */
 :root {
   --bg: #ffffff;
-  --surface: #f2f4f7;
-  --border: #e4e7ec;
-  --text: #101828;
-  --muted: #667085;
-  --accent: #208aef;
-  --accent-soft: #d6ebfd;
-  --accent-text: #ffffff;
-  --danger: #d92d20;
+  --surface: #f0f6f4;
+  --border: #d8e6e0;
+  --text: #0e1f1a;
+  --muted: #52675f;
+  --accent: #0f766e;      /* primary: links, buttons */
+  --accent-text: #ffffff; /* text on --accent */
+  --treat: #fdba8c;       /* highlights */
+  --treat-text: #3b1a06;  /* text on --treat */
+  --danger: #b91c1c;
+  --danger-text: #ffffff; /* text on --danger */
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1115;
-    --surface: #1d2129;
-    --border: #2b313b;
-    --text: #f2f4f7;
-    --muted: #98a2b3;
-    --accent: #4da3f5;
-    --accent-soft: #173452;
-    --accent-text: #0f1115;
-    --danger: #f97066;
+    --bg: #0b1412;
+    --surface: #13201d;
+    --border: #22352f;
+    --text: #e8f3ef;
+    --muted: #93aba3;
+    --accent: #2dd4bf;
+    --accent-text: #04201c;
+    --treat: #fdba74;
+    --treat-text: #3b1a06;
+    --danger: #f87171;
+    --danger-text: #2a0606;
   }
 }
 
@@ -42,6 +48,7 @@ body {
 
 a { color: var(--accent); }
 a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .wrap {
   max-width: 42rem;
@@ -63,6 +70,25 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--text);
   font-weight: 700;
   text-decoration: none;
+  padding: 0.6rem 0;
+}
+.site-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.site-nav a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+}
+.site-nav a:hover { background: var(--surface); }
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 .site-footer {
   margin-top: 4rem;
@@ -83,7 +109,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-footer a { color: var(--muted); }
 
 /* ---------- Content ---------- */
-main { padding-top: 2.5rem; }
+main.wrap { padding-top: 2.5rem; } /* main.wrap: .wrap's padding would otherwise cancel this */
 
 h1 {
   font-size: 2rem;
@@ -159,7 +185,7 @@ ul, ol { padding-left: 1.4rem; }
   font-weight: 400;
 }
 .form .check input { margin-top: 0.35rem; width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
-.button.danger { background: var(--danger); color: #ffffff; }
+.button.danger { background: var(--danger); color: var(--danger-text); }
 .link-button {
   background: none;
   border: 0;
@@ -175,7 +201,7 @@ ul, ol { padding-left: 1.4rem; }
 /* ---------- Landing page ---------- */
 .hero {
   text-align: center;
-  padding: 1.5rem 0 1rem;
+  padding: 0 0 1rem;
 }
 .hero-emoji {
   font-size: 4rem;
@@ -183,6 +209,15 @@ ul, ol { padding-left: 1.4rem; }
   margin-bottom: 1rem;
 }
 .hero h1 { font-size: 2.5rem; }
+.badge {
+  display: inline-block;
+  background: var(--treat);
+  color: var(--treat-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+}
 
 .features {
   list-style: none;

@@ -11,15 +11,19 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/">👟 Step Bank</a>
+      <a class="brand" href="/"><span aria-hidden="true">👟 </span>Step Bank</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+      </nav>
     </div>
   </header>
 
   <main class="wrap">
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated: December 18, 2026</p>
+    <p class="updated">Last updated: December 20, 2026</p>
 
-    <p>Step Bank is an Android app that turns your daily steps into a balance you can spend on treats you choose. This policy explains, in plain language, what the app collects, why, where it's kept, who can see it and how to delete it. "We" and "us" mean Step Bank, the developer of the app.</p>
+    <p>Step Bank is an Android app that turns your daily steps into a step balance you can spend on treats you choose. This policy explains, in plain language, what the app collects, why, where it's kept, who can see it and how to delete it. "We" and "us" mean Step Bank, the developer of the app.</p>
 
     <div class="card">
       <h2>The short version</h2>
@@ -39,7 +43,7 @@
     <ul>
       <li><strong>Daily step totals</strong>, read from Health Connect (one number per day)</li>
       <li><strong>Your snack store</strong>: the snacks, emoji and prices you set up</li>
-      <li><strong>Purchases</strong> you make in the app, and your bank settings (such as your daily cap)</li>
+      <li><strong>Purchases</strong> you make in the app, and your Step Bank settings (such as your daily cap)</li>
     </ul>
 
     <h3>In the cloud (only if you sign in)</h3>
@@ -58,7 +62,7 @@
 
     <h2>2. Health Connect</h2>
     <p>Step Bank asks Health Connect for one permission: to <strong>read steps</strong>. It doesn't read any other health data and never writes to Health Connect.</p>
-    <p>Step data from Health Connect is used only to run Step Bank's features: your bank balance and history, and, if you sign in, the friends leaderboard and profile. We do not sell this data, use it for advertising, or use it to decide anyone's eligibility for credit, insurance or employment. We don't transfer it to anyone except as needed to provide these features (the service providers below), when you choose to share it with friends, or when the law requires it. No person reads your step data except where you've asked us for help, for security, or where the law requires it.</p>
+    <p>Step data from Health Connect is used only to run Step Bank's features: your step balance and history, and, if you sign in, the friends leaderboard and profile. We do not sell this data, use it for advertising, or use it to decide anyone's eligibility for credit, insurance or employment. We don't transfer it to anyone except as needed to provide these features (the service providers below), when you choose to share it with friends, or when the law requires it. No person reads your step data except where you've asked us for help, for security, or where the law requires it.</p>
     <p>You can remove Step Bank's access at any time in Health Connect's settings.</p>
 
     <h2>3. Why we use it</h2>
@@ -93,33 +97,37 @@
       <li><strong>Supabase</strong> stores the cloud data and runs sign-in. Its servers are in the United States (US East).</li>
       <li><strong>Resend</strong> sends sign-in emails, so it receives your email address and the code.</li>
       <li><strong>Expo</strong> delivers app updates. When the app starts, it checks Expo's servers for a newer version, which shares basic technical details such as your IP address, the app version and your phone's platform. It doesn't include your steps, purchases or account.</li>
-      <li><strong>GitHub Pages</strong> hosts this website.</li>
+      <li><strong>GitHub Pages</strong> hosts this website. Like most web hosts, it logs visitors' IP addresses for security.</li>
     </ul>
     <p>These providers keep short-lived technical logs, such as IP addresses, to run and secure their services. If you live outside the United States, your cloud data is transferred to and stored there.</p>
     <p>Data is sent over encrypted connections (HTTPS), and the database only lets each person read what this policy allows.</p>
 
     <h2>6. How long we keep it</h2>
     <ul>
-      <li><strong>On your phone:</strong> until you reset your bank (<strong>Me → Reset bank</strong>), uninstall Step Bank or clear its storage.</li>
+      <li><strong>On your phone:</strong> until you reset it in the app (<strong>Me → Reset bank</strong>), uninstall Step Bank or clear its storage.</li>
       <li><strong>In the cloud:</strong> for as long as you have an account. When you delete your account, its cloud data is deleted right away.</li>
     </ul>
 
     <h2>7. Your choices and how to delete your data</h2>
     <ul>
-      <li><strong>Use it without an account.</strong> The bank works fully offline and signed out.</li>
+      <li><strong>Use it without an account.</strong> Step Bank works fully offline and signed out.</li>
       <li><strong>Limit sharing.</strong> Turn off <em>Friends can see my steps</em> or <em>Friends can see my snacks</em> under <strong>Me</strong>, or remove a friend.</li>
       <li><strong>Delete your account in the app:</strong> <strong>Me → Delete account</strong>. This deletes your sign-in, email address, profile, cloud step history, purchases and friendships.</li>
       <li><strong>Delete without the app:</strong> on the <a href="/delete-account/">account deletion page</a>, enter your email address and the code we send you.</li>
       <li><strong>Get a copy or ask a question:</strong> email us and we'll help.</li>
     </ul>
 
-    <h2>8. Children</h2>
+    <h2>8. This website, cookies and Do Not Track</h2>
+    <p>step-bank.com uses no cookies, analytics, ads or trackers, and it doesn't load anything from other websites. The account deletion page sends your email address and code only to Supabase, our sign-in provider, to confirm it's you and delete your account. It doesn't save them in your browser.</p>
+    <p><strong>Do Not Track:</strong> neither the app nor this website tracks you across other apps or websites, and we don't let anyone else do so. We treat every visitor the same way, whether or not their browser sends a Do Not Track or Global Privacy Control signal.</p>
+
+    <h2>9. Children</h2>
     <p>Step Bank isn't directed at children under 13, and we don't knowingly collect data from them. If you believe a child has created an account, email us and we'll delete it.</p>
 
-    <h2>9. Changes to this policy</h2>
+    <h2>10. Changes to this policy</h2>
     <p>If we change this policy, we'll update it here and change the date at the top.</p>
 
-    <h2>10. Contact</h2>
+    <h2>11. Contact</h2>
     <p>Questions or requests: <a href="mailto:hello@step-bank.com">hello@step-bank.com</a></p>
   </main>
 
