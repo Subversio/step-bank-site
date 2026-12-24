@@ -6,9 +6,10 @@
   <title>Step Bank: walk more, earn steps, treat yourself</title>
   <meta name="description" content="Step Bank turns your daily steps into a step balance you can spend on treats you choose, and lets you cheer on friends. For Android with Health Connect.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/national-park-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="home">
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><span aria-hidden="true">👟 </span>Step Bank</a>
@@ -19,49 +20,117 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main>
     <section class="hero">
-      <div class="hero-emoji" aria-hidden="true">👟</div>
-      <h1>Step Bank</h1>
-      <p class="lead">Walk more. Earn steps. Treat yourself.</p>
-      <p class="badge">Coming soon to Android</p>
+      <svg class="hills" viewBox="0 0 2400 340" width="2400" height="340" aria-hidden="true">
+        <path class="far" d="M0 90L180 34L330 78L520 16L700 74L880 30L1060 84L1240 22L1420 76L1600 28L1790 82L1960 24L2140 72L2400 26V340H0Z"/>
+        <path class="near" d="M0 112Q240 52 520 96T1060 92T1560 98T2060 84T2400 98V340H0Z"/>
+        <path class="ground" d="M0 134Q360 104 800 126T1500 124T2400 130V340H0Z"/>
+        <path class="trees" d="M130 122l9.8 15.4h-4.2l7.0 12.6h-25.2l7.0 -12.6h-4.2zM170 118l14.0 22.0h-6.0l10.0 18.0h-36.0l10.0 -18.0h-6.0zM640 116l9.1 14.3h-3.9l6.5 11.7h-23.4l6.5 -11.7h-3.9zM672 112l12.6 19.8h-5.4l9.0 16.2h-32.4l9.0 -16.2h-5.4zM712 108l16.8 26.4h-7.2l12.0 21.6h-43.2l12.0 -21.6h-7.2zM935 122l8.4 13.2h-3.6l6.0 10.8h-21.6l6.0 -10.8h-3.6zM962 118l11.9 18.7h-5.1l8.5 15.3h-30.6l8.5 -15.3h-5.1zM1500 118l9.8 15.4h-4.2l7.0 12.6h-25.2l7.0 -12.6h-4.2zM1536 112l15.4 24.2h-6.6l11.0 19.8h-39.6l11.0 -19.8h-6.6zM1890 122l9.8 15.4h-4.2l7.0 12.6h-25.2l7.0 -12.6h-4.2zM1925 112l16.8 26.4h-7.2l12.0 21.6h-43.2l12.0 -21.6h-7.2zM1968 120l11.2 17.6h-4.8l8.0 14.4h-28.8l8.0 -14.4h-4.8zM2260 116l14.0 22.0h-6.0l10.0 18.0h-36.0l10.0 -18.0h-6.0z"/>
+      </svg>
+      <svg class="hero-trail" viewBox="0 0 320 216" width="320" height="216" aria-hidden="true"><path d="M228.5 0L228.7 6L228.5 12L227.7 18L226.1 24L223.7 30L220.2 36L215.7 42L210.0 48L203.2 54L195.3 60L186.4 66L176.7 72L166.3 78L155.3 84L143.9 90L132.4 96L120.9 102L109.7 108L98.9 114L88.8 120L79.6 126L71.3 132L64.1 138L58.1 144L53.3 150L49.6 156L47.1 162L45.7 168L45.1 174L45.2 180L45.8 186L46.7 192L47.5 198L48.1 204L48.3 210L48.0 216L72.0 216L71.7 210L70.8 204L69.6 198L68.1 192L66.6 186L65.4 180L64.7 174L64.6 168L65.4 162L67.3 156L70.3 150L74.5 144L79.9 138L86.5 132L94.2 126L102.8 120L112.3 114L122.5 108L133.1 102L144.0 96L154.9 90L165.7 84L176.1 78L186.0 72L195.1 66L203.4 60L210.7 54L217.0 48L222.1 42L226.1 36L229.1 30L231.0 24L232.0 18L232.3 12L232.1 6L231.5 0Z"/></svg>
+      <div class="wide">
+        <div class="hero-words">
+          <h1>Walk your way to a treat</h1>
+          <p class="lead">Step Bank turns your daily steps into a step balance. Spend it on snacks you choose, and bring your friends along.</p>
+          <p class="sign">Coming soon to Android</p>
+        </div>
+        <div class="phone">
+          <picture>
+            <source srcset="/img/home-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/home-light.webp" width="720" height="1607" alt="Step Bank’s Home screen: a winding trail with 12,480 steps to spend. Ice cream is in reach, and a pizza slice is 2,520 steps ahead.">
+          </picture>
+        </div>
+      </div>
     </section>
 
-    <ul class="features">
-      <li>
-        <span class="icon" aria-hidden="true">👣</span>
-        <div>
-          <strong>Your steps become a step balance</strong>
-          <span class="text">Step Bank reads your daily step count from Health Connect and adds it to your step balance.</span>
+    <div class="trail wide">
+      <section class="stop ">
+        <div class="rail" aria-hidden="true">
+          <svg class="winding" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0C50 25 82 25 82 50S50 75 50 100"/></svg>
+          <span class="marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg></span>
         </div>
-      </li>
-      <li>
-        <span class="icon" aria-hidden="true">🍪</span>
-        <div>
-          <strong>Spend them on treats you choose</strong>
-          <span class="text">Set up your own store of snacks and prices, then buy them with the steps you've earned.</span>
+        <div class="words">
+          <h2>Every day moves you along</h2>
+          <p>Step Bank reads your daily step count from Health Connect and adds it to your step balance. Reach your daily goal or keep a streak going, and you earn bonus steps too.</p>
         </div>
-      </li>
-      <li>
-        <span class="icon" aria-hidden="true">🤝</span>
-        <div>
-          <strong>Walk with friends</strong>
-          <span class="text">Add friends, see each other's activity and compete on the leaderboard. You choose what they can see.</span>
+        <div class="phone crop">
+          <picture>
+            <source srcset="/img/today-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/today-light.webp" width="720" height="1607" loading="lazy" alt="Part of the Home screen: 6,040 steps today toward a goal of 8,500, and a streak of 12 days in a row above a chart of the last 7 days.">
+          </picture>
         </div>
-      </li>
-      <li>
-        <span class="icon" aria-hidden="true">🔒</span>
-        <div>
-          <strong>Your data stays yours</strong>
-          <span class="text">No ads, no tracking, and we never sell your data. Step Bank keeps a copy on your phone, so it works offline too.</span>
-        </div>
-      </li>
-    </ul>
+      </section>
 
-    <div class="card">
-      <h2>When can I get it?</h2>
-      <p>Step Bank is coming soon to Android phones with Health Connect. <a href="/about/">Read more about it</a>.</p>
+      <section class="stop flip">
+        <div class="rail" aria-hidden="true">
+          <svg class="winding" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0C50 25 82 25 82 50S50 75 50 100"/></svg>
+          <span class="marker">🍪</span>
+        </div>
+        <div class="words">
+          <h2>Snacks are stops on your trail</h2>
+          <p>Fill your store from a list of over 100 snacks, or add your own ideas. Healthy snacks cost less, treats cost more, and you can change any price. You always see how far it is to the next one.</p>
+        </div>
+        <div class="phone">
+          <picture>
+            <source srcset="/img/store-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/store-light.webp" width="720" height="1607" loading="lazy" alt="The Snack Store: candy, cookie, soda, chips and ice cream are in reach at 12,480 steps. Pizza, movie night and a pancake breakfast are still ahead.">
+          </picture>
+        </div>
+      </section>
+
+      <section class="stop ">
+        <div class="rail" aria-hidden="true">
+          <svg class="winding" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0C50 25 82 25 82 50S50 75 50 100"/></svg>
+          <span class="marker">🍦</span>
+        </div>
+        <div class="words">
+          <h2>Get there, then enjoy it</h2>
+          <p>When a snack is in reach, spend your steps on it. Step Bank takes them off your balance, and you go and get the treat. Tapped the wrong one? Undo puts your steps back.</p>
+        </div>
+        <div class="phone">
+          <picture>
+            <source srcset="/img/treat-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/treat-light.webp" width="720" height="1607" loading="lazy" alt="Buying an ice cream for 10,000 steps. It sits on a picnic blanket beside the trail.">
+          </picture>
+        </div>
+      </section>
+
+      <section class="stop flip">
+        <div class="rail" aria-hidden="true">
+          <svg class="winding" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0C50 25 82 25 82 50S50 75 50 100"/></svg>
+          <span class="marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
+        </div>
+        <div class="words">
+          <h2>Better with friends</h2>
+          <p>See each other’s snacks and big walking days, and find out who’s furthest along this week. You choose whether friends can see your steps and your snacks.</p>
+        </div>
+        <div class="phone">
+          <picture>
+            <source srcset="/img/friends-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/friends-light.webp" width="720" height="1607" loading="lazy" alt="The leaderboard: five friends, each standing on a trail as far along as their steps this week.">
+          </picture>
+        </div>
+      </section>
     </div>
+
+    <section class="end">
+      <div class="ahead" aria-hidden="true"></div>
+      <h2 class="sign">Coming soon to Android</h2>
+      <p>Step Bank is free, and works on Android phones with Health Connect. <a href="/about/">Read more about it</a>.</p>
+      <svg class="hills" viewBox="0 0 2400 230" width="2400" height="230" aria-hidden="true">
+        <path class="far" d="M0 90L180 34L330 78L520 16L700 74L880 30L1060 84L1240 22L1420 76L1600 28L1790 82L1960 24L2140 72L2400 26V230H0Z"/>
+        <path class="near" d="M0 112Q240 52 520 96T1060 92T1560 98T2060 84T2400 98V230H0Z"/>
+        <path class="ground" d="M0 134Q360 104 800 126T1500 124T2400 130V230H0Z"/>
+        <path class="trees" d="M130 122l9.8 15.4h-4.2l7.0 12.6h-25.2l7.0 -12.6h-4.2zM170 118l14.0 22.0h-6.0l10.0 18.0h-36.0l10.0 -18.0h-6.0zM640 116l9.1 14.3h-3.9l6.5 11.7h-23.4l6.5 -11.7h-3.9zM672 112l12.6 19.8h-5.4l9.0 16.2h-32.4l9.0 -16.2h-5.4zM712 108l16.8 26.4h-7.2l12.0 21.6h-43.2l12.0 -21.6h-7.2zM935 122l8.4 13.2h-3.6l6.0 10.8h-21.6l6.0 -10.8h-3.6zM962 118l11.9 18.7h-5.1l8.5 15.3h-30.6l8.5 -15.3h-5.1zM1500 118l9.8 15.4h-4.2l7.0 12.6h-25.2l7.0 -12.6h-4.2zM1536 112l15.4 24.2h-6.6l11.0 19.8h-39.6l11.0 -19.8h-6.6zM1890 122l9.8 15.4h-4.2l7.0 12.6h-25.2l7.0 -12.6h-4.2zM1925 112l16.8 26.4h-7.2l12.0 21.6h-43.2l12.0 -21.6h-7.2zM1968 120l11.2 17.6h-4.8l8.0 14.4h-28.8l8.0 -14.4h-4.8zM2260 116l14.0 22.0h-6.0l10.0 18.0h-36.0l10.0 -18.0h-6.0z"/>
+      </svg>
+      <svg class="picnic" viewBox="60 122 240 62" aria-hidden="true"><path class="cloth" d="M112 128H248L288 178H72Z"/><path fill="#fff" opacity=".55" d="M146 128H180L176 178H126ZM214 128H248L288 178H234Z"/><path fill="#fff" opacity=".4" d="M99 144H261L274 160H86Z"/></svg>
+    </section>
+
+    <section class="wrap promise">
+      <h2>Your data stays yours</h2>
+      <p>No ads, no tracking, and we never sell your data. Step Bank keeps a copy on your phone, so it works offline too. <a href="/privacy/">Read the privacy policy</a>.</p>
+    </section>
   </main>
 
   <footer class="site-footer">

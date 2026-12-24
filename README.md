@@ -14,7 +14,12 @@ Plain static HTML on GitHub Pages (deployed from `main`, root folder). No build 
 | `/.well-known/assetlinks.json` | not added yet | Android App Links (app repo docs/08 section 8.5) |
 
 - `CNAME` sets the custom domain. `.nojekyll` stops Jekyll from hiding `.well-known/`.
-- `style.css` is shared by every page. Colors: the "Trail · Peach" palette (chosen 2026-12-20), which the app will adopt too.
+- `style.css` is shared by every page. It matches the app's Trail look (app repo docs/13-trail-redesign.md): same colors and font.
+- The font (National Park, open license in `fonts/`) is hosted here. Never load fonts or anything else from another site: the
+  privacy policy says this site doesn't.
+- `img/` holds the app screens: `home`, `today` (Home scrolled to the bottom), `store`, `treat` (buying a snack) and `friends`
+  (leaderboard), each `-light.webp` and `-dark.webp`, 720 x 1607. To update one, replace the file. Never show a real friend's data.
+- The home page's trail winds on wide screens and is a straight line on phones, like the app's Store.
 - Every page has the same header nav (Home, About); mark the current page with `aria-current="page"`.
 - Wording: say "Step Bank" or "your steps" / "step balance", never "bank" on its own (Step Bank isn't a financial service).
 - When the app starts collecting something new or uses a new service (for example EAS Update), update

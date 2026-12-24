@@ -1,6 +1,31 @@
-/* Step Bank website: one shared stylesheet.
-   Colors: the "Trail · Peach" palette (chosen 2026-12-20), to be carried into the app too.
+/* Step Bank website: one shared stylesheet. The look matches the app (its docs/13-trail-redesign.md).
+   Colors: the "Trail · Peach" palette (chosen 2026-12-20).
    Every text/background pair meets WCAG AA (4.5:1) in light and dark mode. */
+@font-face {
+  font-family: "National Park";
+  src: url("/fonts/national-park-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "National Park";
+  src: url("/fonts/national-park-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "National Park";
+  src: url("/fonts/national-park-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "National Park";
+  src: url("/fonts/national-park-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
 :root {
   --bg: #ffffff;
   --surface: #f0f6f4;
@@ -13,6 +38,13 @@
   --treat-text: #3b1a06;  /* text on --treat */
   --danger: #b91c1c;
   --danger-text: #ffffff; /* text on --danger */
+  /* The trail scene, same as the app's Home */
+  --sky: #e3f3f7;
+  --hill-far: #b4d9d3;
+  --hill-near: #8fc7bb;
+  --ground: #d3ece2;
+  --tree: #3f8f80;
+  --frame: #0e1f1a;
   color-scheme: light dark;
 }
 
@@ -29,6 +61,12 @@
     --treat-text: #3b1a06;
     --danger: #f87171;
     --danger-text: #2a0606;
+    --sky: #0b1720;
+    --hill-far: #12302f;
+    --hill-near: #184039;
+    --ground: #10261f;
+    --tree: #256355;
+    --frame: #2c463e;
   }
 }
 
@@ -41,7 +79,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "National Park", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
 }
@@ -71,6 +109,19 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: 700;
   text-decoration: none;
   padding: 0.6rem 0;
+  display: flex;
+  align-items: center;
+  font-size: 1.1875rem;
+}
+/* The pages keep a shoe emoji as a fallback; the drawn mark covers it */
+.brand span {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 0.6rem;
+  overflow: hidden;
+  text-indent: 100%;
+  white-space: nowrap;
+  background: url("/favicon.svg") center / contain no-repeat;
 }
 .site-nav {
   display: flex;
@@ -78,7 +129,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .site-nav a {
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   padding: 0.6rem 0.75rem;
   border-radius: 8px;
@@ -112,13 +163,17 @@ a:hover { text-decoration-thickness: 2px; }
 main.wrap { padding-top: 2.5rem; } /* main.wrap: .wrap's padding would otherwise cancel this */
 
 h1 {
-  font-size: 2rem;
-  line-height: 1.2;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
   margin: 0 0 0.75rem;
 }
 h2 {
-  font-size: 1.3125rem;
-  line-height: 1.3;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
   margin: 2.5rem 0 0.75rem;
 }
 h3 {
@@ -140,9 +195,8 @@ ul, ol { padding-left: 1.4rem; }
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.25rem 1.25rem 0.25rem;
+  border-radius: 18px;
+  padding: 1.5rem 1.5rem 0.5rem;
   margin: 1.5rem 0;
 }
 .card h2, .card h3 { margin-top: 0; }
@@ -198,50 +252,196 @@ ul, ol { padding-left: 1.4rem; }
 .small { font-size: 0.9375rem; }
 .error { color: var(--danger); font-weight: 600; }
 
-/* ---------- Landing page ---------- */
+/* ---------- The trail (Home and About) ----------
+   On wide screens the trail winds down the middle of the page. On phones it's a straight line on
+   the left, like the app's Store. --rail is how far its center is from the left edge. */
+.wide {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+.home, .about { overflow-x: clip; }
+.home .site-header, .about .site-header { background: var(--sky); border: 0; }
+.home .site-header .wrap, .about .site-header .wrap { max-width: 68rem; }
+
 .hero {
-  text-align: center;
-  padding: 0 0 1rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+  --rail: 2.625rem;
 }
-.hero-emoji {
-  font-size: 4rem;
-  line-height: 1;
-  margin-bottom: 1rem;
+.hero .wide { position: relative; padding-top: 2.5rem; padding-bottom: 3rem; }
+.hero h1 { font-size: clamp(2.75rem, 1.6rem + 5vw, 4.5rem); line-height: 1.02; margin-bottom: 1.25rem; }
+.hero .lead { color: var(--text); max-width: 32rem; text-wrap: pretty; }
+.hero .phone { margin: 2.5rem auto 0; }
+
+.hills {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
 }
-.hero h1 { font-size: 2.5rem; }
-.badge {
+.far { fill: var(--hill-far); }
+.near { fill: var(--hill-near); }
+.ground { fill: var(--ground); }
+.trees { fill: var(--tree); }
+.hero-trail {
+  position: absolute;
+  bottom: -1px;
+  left: calc(var(--rail) - 60px); /* it leaves the scene 60 px from its own left edge */
+}
+.hero-trail path { fill: var(--accent); }
+
+/* A trail sign, like the balance on the app's Home */
+.sign {
   display: inline-block;
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 1.25rem;
+  border-radius: 14px;
   background: var(--treat);
   color: var(--treat-text);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.features {
-  list-style: none;
-  padding: 0;
+.phone {
+  width: min(17.5rem, 78vw);
+  border: 8px solid var(--frame);
+  border-radius: 2.25rem;
+  overflow: hidden;
+  background: var(--frame);
+}
+.phone img { display: block; width: 100%; height: auto; border-radius: 1.75rem; }
+/* Just the part of the screen that matters */
+.phone.crop { width: min(24rem, 100%); border: 0; border-radius: 1.5rem; background: none; }
+.phone.crop img { aspect-ratio: 1080 / 880; object-fit: cover; object-position: 50% 69.4%; border-radius: 0; }
+
+.stop {
   display: grid;
-  gap: 1rem;
-  margin: 2rem 0;
+  grid-template-columns: 2.75rem 1fr;
+  column-gap: 1.25rem;
 }
-.features li {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1rem 1.25rem;
-  margin: 0;
+.rail { position: relative; grid-row: 1 / 3; }
+.rail::before { /* phones: the straight trail */
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 12px);
+  width: 24px;
+  background: var(--accent);
 }
-.features .icon {
+.winding { display: none; }
+.marker {
+  position: absolute;
+  top: 3rem;
+  left: 50%;
+  translate: -50% 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--bg);
   font-size: 1.75rem;
-  line-height: 1.2;
+  line-height: 1;
 }
-.features strong { display: block; }
-.features span.text { color: var(--muted); }
+.marker svg { width: 1.9rem; fill: var(--text); }
+.words { padding-top: 3.25rem; }
+.words h2 { font-size: 1.875rem; font-weight: 800; line-height: 1.12; margin: 0 0 0.75rem; }
+.words p { max-width: 30rem; margin: 0; }
+.stop .phone { grid-column: 2; margin: 1.5rem 0 1.5rem; }
+.stop .phone:not(.crop) { width: min(15rem, 100%); }
+
+/* The part of the trail that's still ahead */
+.end {
+  position: relative;
+  overflow: hidden;
+  padding: 0 1.25rem 15rem;
+}
+.ahead {
+  width: 8px;
+  height: 9rem;
+  margin: 0 auto 0 calc(1.375rem - 4px);
+  background: repeating-linear-gradient(var(--muted) 0 12px, transparent 12px 24px);
+}
+.end .sign { margin: 1.5rem 0 1rem; font-size: 1.5rem; }
+.end > p { max-width: 30rem; }
+.picnic { position: absolute; bottom: 1.25rem; left: 50%; translate: -50% 0; width: 15rem; }
+.cloth { fill: var(--treat); }
+.promise p { max-width: 42rem; }
+.home .promise, .home .site-footer .wrap, .about .site-footer .wrap, .notes { max-width: 68rem; }
+.notes > * { max-width: 42rem; }
+
+@media (min-width: 52rem) {
+  .hero { --rail: 50%; }
+  .hero .wide {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem;
+    padding-top: 3.5rem;
+  }
+  .hero .phone { width: 18rem; margin: 0 1rem 0 auto; }
+
+  .stop { grid-template-columns: 1fr 13rem 1fr; column-gap: 1rem; align-items: center; min-height: 30rem; }
+  .rail { grid-area: 1 / 2; align-self: stretch; }
+  .rail::before { display: none; }
+  .winding { display: block; position: absolute; top: -1px; left: 0; width: 100%; height: calc(100% + 2px); overflow: visible; }
+  .winding path { fill: none; stroke: var(--accent); stroke-width: 24px; vector-effect: non-scaling-stroke; }
+  .marker { top: 50%; left: 82%; translate: -50% -50%; width: 4.5rem; height: 4.5rem; font-size: 2.25rem; }
+  .marker svg { width: 2.5rem; }
+  .words { grid-area: 1 / 1; padding: 0; }
+  .words h2 { font-size: 2.375rem; }
+  .stop .phone, .stop .phone:not(.crop) { grid-area: 1 / 3; margin: 2rem 0 2rem 1rem; }
+  .stop .phone:not(.crop) { width: 17rem; }
+  .flip .winding { scale: -1 1; }
+  .flip .marker { left: 18%; }
+  .flip .words { grid-area: 1 / 3; }
+  .flip .phone, .flip .phone:not(.crop) { grid-area: 1 / 1; margin: 2rem 1rem 2rem auto; }
+  .ahead { margin-inline: auto; }
+  .end { text-align: center; }
+  .end > p { margin-inline: auto; }
+}
+
+/* ---------- About ---------- */
+.hero.small { background: var(--sky); }
+.hero.small .wide { display: block; padding-top: 2rem; padding-bottom: 12rem; }
+.hero.small h1 { font-size: clamp(2.5rem, 1.8rem + 3vw, 3.5rem); }
+.hero.small .lead { max-width: 38rem; margin: 0; }
+.how .phone { margin: 2rem auto 0; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.5rem 0 0; }
+.steps li { position: relative; counter-increment: step; padding: 0 0 1.75rem 4.25rem; margin: 0; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  font-weight: 700;
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: -1rem;
+  left: calc(1.375rem - 5px);
+  width: 10px;
+  background: var(--accent);
+}
+.steps h3 { font-size: 1.25rem; margin: 0 0 0.35rem; padding-top: 0.5rem; }
+.steps p { margin: 0; }
+.notes { padding-top: 1.5rem; }
+@media (min-width: 52rem) {
+  .how { display: grid; grid-template-columns: 1fr 17rem; gap: 5rem; align-items: start; }
+  .how .phone { width: 17rem; margin: 3rem 0 0; }
+}
 
 /* Tables (privacy policy) scroll sideways on small screens */
 .table-scroll { overflow-x: auto; margin: 0 0 1rem; }

@@ -6,9 +6,10 @@
   <title>About · Step Bank</title>
   <meta name="description" content="What Step Bank is, how it works, and what it isn't: a fitness app that turns your steps into treats you choose.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/national-park-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="about">
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><span aria-hidden="true">👟 </span>Step Bank</a>
@@ -19,22 +20,57 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <h1>About Step Bank</h1>
-    <p class="lead">Step Bank is a free Android app that encourages you to move more by turning the steps you walk into treats you've chosen for yourself.</p>
+  <main>
+    <section class="hero small">
+      <svg class="hills" viewBox="0 0 2400 190" width="2400" height="190" aria-hidden="true">
+        <path class="far" d="M0 90L180 34L330 78L520 16L700 74L880 30L1060 84L1240 22L1420 76L1600 28L1790 82L1960 24L2140 72L2400 26V190H0Z"/>
+        <path class="near" d="M0 112Q240 52 520 96T1060 92T1560 98T2060 84T2400 98V190H0Z"/>
+        <path class="ground" d="M0 134Q360 104 800 126T1500 124T2400 130V190H0Z"/>
+        <path class="trees" d="M130 122l9.8 15.4h-4.2l7.0 12.6h-25.2l7.0 -12.6h-4.2zM170 118l14.0 22.0h-6.0l10.0 18.0h-36.0l10.0 -18.0h-6.0zM640 116l9.1 14.3h-3.9l6.5 11.7h-23.4l6.5 -11.7h-3.9zM672 112l12.6 19.8h-5.4l9.0 16.2h-32.4l9.0 -16.2h-5.4zM712 108l16.8 26.4h-7.2l12.0 21.6h-43.2l12.0 -21.6h-7.2zM935 122l8.4 13.2h-3.6l6.0 10.8h-21.6l6.0 -10.8h-3.6zM962 118l11.9 18.7h-5.1l8.5 15.3h-30.6l8.5 -15.3h-5.1zM1500 118l9.8 15.4h-4.2l7.0 12.6h-25.2l7.0 -12.6h-4.2zM1536 112l15.4 24.2h-6.6l11.0 19.8h-39.6l11.0 -19.8h-6.6zM1890 122l9.8 15.4h-4.2l7.0 12.6h-25.2l7.0 -12.6h-4.2zM1925 112l16.8 26.4h-7.2l12.0 21.6h-43.2l12.0 -21.6h-7.2zM1968 120l11.2 17.6h-4.8l8.0 14.4h-28.8l8.0 -14.4h-4.8zM2260 116l14.0 22.0h-6.0l10.0 18.0h-36.0l10.0 -18.0h-6.0z"/>
+      </svg>
+      <div class="wide">
+        <div class="hero-words">
+          <h1>About Step Bank</h1>
+          <p class="lead">Step Bank is a free Android app that encourages you to move more by turning the steps you walk into treats you've chosen for yourself.</p>
+        </div>
+      </div>
+    </section>
 
-    <h2>How it works</h2>
-    <ol>
-      <li><strong>Walk.</strong> Step Bank reads your daily step count from Health Connect, Android's place for health and fitness data from your phone, watch or fitness tracker.</li>
-      <li><strong>Earn steps.</strong> Each day's steps are added to your step balance.</li>
-      <li><strong>Treat yourself.</strong> Build your own store of snacks and treats, from a list of over 100 or your own ideas. Each one has a suggested price in steps: healthy snacks cost less, treats cost more, and you can change any price. When you've walked enough, spend your steps on one.</li>
-      <li><strong>Walk with friends.</strong> Add friends to see each other's activity and compete on the leaderboard. You choose what they can see.</li>
-    </ol>
+    <section class="wide how">
+      <div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Walk</h3>
+            <p>Step Bank reads your daily step count from Health Connect, Android's place for health and fitness data from your phone, watch or fitness tracker.</p>
+          </li>
+          <li>
+            <h3>Earn steps</h3>
+            <p>Each day's steps are added to your step balance.</p>
+          </li>
+          <li>
+            <h3>Treat yourself</h3>
+            <p>Build your own store of snacks and treats, from a list of over 100 or your own ideas. Each one has a suggested price in steps: healthy snacks cost less, treats cost more, and you can change any price. When you've walked enough, spend your steps on one.</p>
+          </li>
+          <li>
+            <h3>Walk with friends</h3>
+            <p>Add friends to see each other's activity and compete on the leaderboard. You choose what they can see.</p>
+          </li>
+        </ol>
+      </div>
+        <div class="phone">
+          <picture>
+            <source srcset="/img/store-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/store-light.webp" width="720" height="1607" loading="lazy" alt="The Snack Store: snacks along a trail in price order. Five are in reach at 12,480 steps, and three are still ahead.">
+          </picture>
+        </div>
+    </section>
 
-    <div class="card">
+    <div class="wrap notes">
+      <section class="card">
       <h2>Step Bank isn't a bank</h2>
       <p>Despite the name, Step Bank isn't a bank or any kind of financial service. Steps are points inside the app: they have no cash value and can't be bought, sold or exchanged for money. Spending steps on a treat just records it in the app. You get the treat yourself.</p>
-    </div>
+      </section>
 
     <h2>Not medical advice</h2>
     <p>Step Bank is meant to make moving more a little more fun. It isn't a medical device and doesn't give medical advice. Talk to a doctor before making big changes to how much you exercise.</p>
@@ -44,6 +80,7 @@
 
     <h2>Who makes it</h2>
     <p>Step Bank is made by an independent developer and is coming soon to Android phones with Health Connect. Questions or ideas? Email <a href="mailto:hello@step-bank.com">hello@step-bank.com</a>.</p>
+    </div>
   </main>
 
   <footer class="site-footer">
