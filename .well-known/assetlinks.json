@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.stepbank.app",
+      "sha256_cert_fingerprints": [
+        "A4:B3:7F:CE:1C:F0:AB:EA:46:9D:9C:92:63:0C:C6:F2:DE:90:C4:85:2F:5D:23:26:BE:3B:BE:AB:61:E6:00:04"
+      ]
+    }
+  }
+]

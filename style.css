@@ -443,6 +443,22 @@ ul, ol { padding-left: 1.4rem; }
   .how .phone { width: 17rem; margin: 3rem 0 0; }
 }
 
+/* ---------- Invite links (404.html) ---------- */
+.invite .wide { display: block; padding-top: 1.5rem; padding-bottom: 14.5rem; }
+.invite h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); line-height: 1.08; max-width: 40rem; overflow-wrap: anywhere; }
+.invite .lead { margin: 0; }
+.meet { position: absolute; bottom: 0; left: 50%; translate: -50% 0; }
+.between { fill: none; stroke: var(--muted); stroke-width: 7; stroke-dasharray: 13 10; }
+.walker circle { fill: var(--bg); stroke-width: 4; }
+.walker path { fill: var(--text); }
+.walker.you circle { stroke: var(--accent); }
+.walker.them circle { stroke: var(--treat); }
+.choices h2 { margin-top: 1.75rem; }
+.choices .note { color: var(--muted); }
+@media (min-width: 52rem) {
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+}
+
 /* Tables (privacy policy) scroll sideways on small screens */
 .table-scroll { overflow-x: auto; margin: 0 0 1rem; }
 table {

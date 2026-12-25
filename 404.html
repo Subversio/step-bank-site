@@ -19,9 +19,41 @@
     </div>
   </header>
 
-  <main class="wrap" id="content">
+  <main class="wrap" id="not-found">
     <h1>Page not found</h1>
     <p>That page doesn't exist. <a href="/">Go to step-bank.com</a></p>
+  </main>
+
+  <!-- Invite links (https://step-bank.com/add/<username>) land here when they don't open the app.
+       The script below fills in the username. App repo: docs/16-invite-links.md -->
+  <main id="invite" hidden>
+    <section class="hero invite">
+      <div class="wide">
+        <h1><span data-username></span> invited you to Step Bank</h1>
+        <p class="lead">Your daily steps become a balance you can spend on treats you choose. Walk with friends along the way.</p>
+      </div>
+      <svg class="meet" viewBox="0 0 2400 222" width="2400" height="222" aria-hidden="true">
+        <path class="far" d="M0 90L180 34L330 78L520 16L700 74L880 30L1090 92L1270 40L1420 86L1600 28L1790 82L1960 24L2140 72L2400 26V222H0Z"/>
+        <path class="near" d="M0 116Q240 72 520 108T1060 96T1560 110T2060 92T2400 110V222H0Z"/>
+        <path class="ground" d="M0 136Q400 116 800 130T1500 126T2400 134V222H0Z"/>
+        <path class="trees" d="M1033 112l-12 24h24zM1180 104l-13 26h26zM1204 96l-17 34h34zM1378 104l-14 28h28z"/>
+        <path class="between" d="M1088 172C1150 215 1230 118 1308 150"/>
+          <g class="walker you"><circle cx="1084" cy="172" r="28"/><path d="M1084 158.56a6.72 6.72 0 1 1 -.01 0zM1071.12 186a12.88 11.2 0 0 1 25.76 0z"/></g>
+          <g class="walker them"><circle cx="1312" cy="136" r="42"/><path d="M1312 115.84a10.08 10.08 0 1 1 -.01 0zM1292.68 157a19.32 16.8 0 0 1 38.64 0z"/></g>
+      </svg>
+    </section>
+    <div class="wide choices">
+      <section>
+        <h2>Already have the app?</h2>
+        <p><a class="button" id="open-app" href="/">Open Step Bank</a></p>
+        <p class="note">Or search for <strong data-username></strong> under Friends.</p>
+      </section>
+      <section>
+        <h2>New to Step Bank?</h2>
+        <p>It isn't on Google Play yet. Ask the person who invited you for the install link, then come back and open this invite again.</p>
+        <p class="note">For Android phones with Health Connect. <a href="/about/">About Step Bank</a></p>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -36,54 +68,20 @@
   </footer>
 
   <script>
-    // Invite links (https://step-bank.com/add/<username>) land here when the app isn't installed.
-    // The username must match the app's own pattern, and text is set with textContent, never as HTML.
+    // The username must match the app's own pattern (its src/data/invite.ts), and it's only ever
+    // set as text, never as HTML.
     (function () {
-      var match = location.pathname.match(/^\/add\/([a-z0-9_]{3,20})\/?$/);
+      var match = location.pathname.match(/^\/add\/([a-z0-9_]{3,20})\/?$/i);
       if (!match) return;
-      var username = '@' + match[1];
-      document.title = username + ' invited you to Step Bank';
-
-      var main = document.getElementById('content');
-      main.textContent = '';
-
-      function add(tag, text, className) {
-        var el = document.createElement(tag);
-        if (text) el.textContent = text;
-        if (className) el.className = className;
-        main.appendChild(el);
-        return el;
-      }
-
-      var hero = add('section', null, 'hero');
-      var emoji = document.createElement('div');
-      emoji.className = 'hero-emoji';
-      emoji.setAttribute('aria-hidden', 'true');
-      emoji.textContent = '👟';
-      hero.appendChild(emoji);
-      var h1 = document.createElement('h1');
-      h1.textContent = username + ' invited you to Step Bank';
-      hero.appendChild(h1);
-      var lead = document.createElement('p');
-      lead.className = 'lead';
-      lead.textContent = 'Earn steps, spend them on treats and walk with friends.';
-      hero.appendChild(lead);
-
-      var card = add('div', null, 'card');
-      var p1 = document.createElement('p');
-      p1.appendChild(document.createTextNode('Already have the app? Open Step Bank, go to Friends and search for '));
-      var strong = document.createElement('strong');
-      strong.textContent = username;
-      p1.appendChild(strong);
-      p1.appendChild(document.createTextNode('.'));
-      card.appendChild(p1);
-
-      var p2 = document.createElement('p');
-      var link = document.createElement('a');
-      link.href = '/';
-      link.textContent = 'Find out how to get Step Bank';
-      p2.appendChild(link);
-      card.appendChild(p2);
+      var username = match[1].toLowerCase();
+      document.title = '@' + username + ' invited you to Step Bank';
+      document.querySelectorAll('[data-username]').forEach(function (el) {
+        el.textContent = '@' + username;
+      });
+      document.getElementById('open-app').href = 'stepbank://add/' + username;
+      document.body.className = 'home';
+      document.getElementById('not-found').hidden = true;
+      document.getElementById('invite').hidden = false;
     })();
   </script>
 </body>

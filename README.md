@@ -10,8 +10,8 @@ Plain static HTML on GitHub Pages (deployed from `main`, root folder). No build 
 | `/about/` | `about/index.html` | About page (what Step Bank is, and that it isn't a bank) |
 | `/privacy/` | `privacy/index.html` | Privacy policy (linked from the app, Health Connect and Google Play) |
 | `/delete-account/` | `delete-account/index.html` | Account deletion page (Google Play requirement) |
-| `/add/<username>` | `404.html` | Invite-link fallback when the app isn't installed |
-| `/.well-known/assetlinks.json` | not added yet | Android App Links (app repo docs/08 section 8.5) |
+| `/add/<username>` | `404.html` | Invite page, when the link doesn't open the app |
+| `/.well-known/assetlinks.json` | the same | Lets the app open invite links (app repo docs/16-invite-links.md). Holds the signing key's public fingerprint; Google Play's must be added after the first upload there |
 
 - `CNAME` sets the custom domain. `.nojekyll` stops Jekyll from hiding `.well-known/`.
 - `style.css` is shared by every page. It matches the app's Trail look (app repo docs/13-trail-redesign.md): same colors and font.
