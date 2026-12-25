@@ -19,6 +19,8 @@ Plain static HTML on GitHub Pages (deployed from `main`, root folder). No build 
   privacy policy says this site doesn't.
 - `img/` holds the app screens: `home`, `today` (Home scrolled to the bottom), `store`, `treat` (buying a snack) and `friends`
   (leaderboard), each `-light.webp` and `-dark.webp`, 720 x 1607. To update one, replace the file. Never show a real friend's data.
+- `img/email-trail.png` is the picture in the sign-in emails (drawn by the app repo's `scripts/email/make-emails.mjs`). Don't move or
+  delete it: emails already sent load it from here.
 - The home page's trail winds on wide screens and is a straight line on phones, like the app's Store.
 - Every page has the same header nav (Home, About); mark the current page with `aria-current="page"`.
 - Wording: say "Step Bank" or "your steps" / "step balance", never "bank" on its own (Step Bank isn't a financial service).
