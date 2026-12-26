@@ -1,6 +1,6 @@
 # step-bank-site
 
-The public website for the Step Bank Android app: https://step-bank.com
+The public website for the Step Bank app (Android and iPhone): https://step-bank.com
 
 Plain static HTML on GitHub Pages (deployed from `main`, root folder). No build step.
 
@@ -8,7 +8,7 @@ Plain static HTML on GitHub Pages (deployed from `main`, root folder). No build 
 |---|---|---|
 | `/` | `index.html` | Landing page |
 | `/about/` | `about/index.html` | About page (what Step Bank is, and that it isn't a bank) |
-| `/privacy/` | `privacy/index.html` | Privacy policy (linked from the app, Health Connect and Google Play) |
+| `/privacy/` | `privacy/index.html` | Privacy policy (linked from the app, Health Connect, Google Play and the App Store) |
 | `/delete-account/` | `delete-account/index.html` | Account deletion page (Google Play requirement) |
 | `/rules/` | `rules/index.html` | House rules (linked from the app) |
 | `/add/<username>` | `404.html` | Invite page, when the link doesn't open the app |
