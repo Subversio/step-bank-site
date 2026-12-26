@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["338K73RVR2.com.stepbank.app"],
+        "components": [{ "/": "/add/*", "comment": "Invite links" }]
+      }
+    ]
+  }
+}
